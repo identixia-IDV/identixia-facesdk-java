@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.identixia</groupId>
   <artifactId>facesdk-native</artifactId>
-  <version>2.0.3</version>
+  <version>2.0.4</version>
   <name>Identixia FaceSDK native Java binding</name>
   <description>JNI binding for the Identixia FaceSDK native library.</description>
   <url>https://identixia.com</url>

@@ -1,7 +1,11 @@
 package com.identixia;
 
 public final class FaceSdk {
-    static { System.loadLibrary("identixia_face"); }
+    static {
+        String library = System.getProperty("identixia.library");
+        if (library != null && !library.isEmpty()) System.load(library);
+        else System.loadLibrary("identixia_face");
+    }
 
     private FaceSdk() {}
 
@@ -18,7 +22,7 @@ public final class FaceSdk {
     public static long open(String configJson) {
         if (abiVersion() >>> 16 != 1) throw new IllegalStateException("ABI major is not 1");
         long ctx = nativeOpen(configJson);
-        if (ctx == 0) throw new IllegalStateException("open failed");
+        if (ctx == 0) throw new IllegalStateException("open failed: check that modelRoot holds catalog.ixm and the model files, and that licenseRef names the grant for this machine");
         return ctx;
     }
 
